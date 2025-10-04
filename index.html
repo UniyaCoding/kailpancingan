@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Script Display</title>
+  <style>
+    body {
+      font-family: Arial, monospace;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #dcdcdc;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>Roblox Lua Script</h2>
+  <pre>
+local model = script.Parent
+local prompt = model.ProximityPrompt
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local fishingPole = ReplicatedStorage:WaitForChild("Fishing Pole")
+
+prompt.Triggered:Connect(function(player)
+    local backpack = player.Backpack
+
+    local newPole = fishingPole:Clone()
+    newPole.Parent = backpack
+end)
+  </pre>
+</body>
+</html>
